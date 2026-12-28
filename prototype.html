@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Mishwar Share prototype</title>
+<meta name="claude:search" content="Clickable mobile app prototype of a shared ride flow. Switch between joining rider, host rider and driver to request, approve, ride and split the fare. A product case study concept with invented names and figures.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Manrope:wght@500;700;800&family=Cairo:wght@500;700;800&display=swap">
+<style>
+/* same simple flow; phone centered, PM note beside it. Portfolio navy and gold. */
+:root{--bg:#0a1020;--fg:#f3eee3;--mu:#a9b0c3;--card:#111a30;--el:#18223d;--ln:#28345a;--ac:#d9b36c;--on:#17120a;--soft:#1b2542;--warn:#ff9d7a;color-scheme:dark}
+*{box-sizing:border-box}body{background:radial-gradient(900px 600px at 50% 0,#1b2850,var(--bg) 70%) var(--bg);color:var(--fg);font:500 14px/1.5 Manrope,system-ui,sans-serif;min-height:100%}
+main{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:center;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.phone{width:min(376px,100%);height:760px;background:var(--card);border:1px solid #46537c;outline:7px solid #05080f;margin-block:7px;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 30px 80px #0009,0 0 60px #d9b36c22}
+.who{position:absolute;z-index:2;top:14px;left:14px;right:14px;background:#111a30e8;border:1px solid var(--ln);border-radius:99px;padding:9px 16px;font-weight:800;display:flex;justify-content:space-between;gap:8px;box-shadow:0 6px 20px #0006}
+.who span{color:var(--ac);white-space:nowrap}
+.map{position:relative;flex:1;min-height:170px;background:#0c1428;padding-top:58px;padding-bottom:22px;overflow:hidden}.map svg{width:100%;height:100%;display:block}
+.pg{display:flex;gap:4px;margin-bottom:4px}.pg i{flex:1;height:4px;border-radius:9px;background:var(--ln)}.pg i.on{background:var(--ac)}
+.sheet{flex-shrink:0;position:relative;margin-top:-22px;padding:18px 18px 22px;background:var(--card);border-radius:28px 28px 0 0;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:12px;max-height:78%;overflow:auto;box-shadow:0 -12px 30px #0007}
+.sheet>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}.sheet>:nth-child(3){animation-delay:.05s}.sheet>:nth-child(4){animation-delay:.1s}.sheet>:nth-child(5){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+h1{font:600 23px/1.25 Fraunces,Georgia,serif;margin:0;text-wrap:balance}p{margin:0}.mu{color:var(--mu);font-size:13px}
+button{font:700 14px Manrope,system-ui,sans-serif;cursor:pointer;border:1px solid var(--ln);background:var(--el);color:var(--fg);border-radius:16px;padding:14px;transition:transform .15s,border-color .2s}
+button:hover{border-color:var(--ac)}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.p{background:linear-gradient(135deg,#f0d49a,#cfa45a);border-color:transparent;color:var(--on);font-weight:800}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.row>*{min-width:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%}.opt small{display:block;color:var(--mu);font-weight:500}.opt>span:last-child{font-size:16px;font-weight:800;white-space:nowrap}
+.opt[aria-pressed="true"]{border:2px solid var(--ac);background:#d9b36c1c}
+.av{width:46px;height:46px;border-radius:50%;background:var(--soft);border:2px solid var(--ac);color:var(--ac);display:grid;place-items:center;font:600 19px Fraunces,serif;flex:none}
+.box{background:var(--soft);border:1px solid var(--ln);border-radius:16px;padding:4px 14px;font-variant-numeric:tabular-nums}.box .row{padding-block:9px;border-bottom:1px solid var(--ln)}.box .row:last-child{border:0}.box b{text-align:right}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;flex:none}.bar i{display:block;height:100%;background:var(--ac);animation:go 15s linear forwards}
+@keyframes go{from{width:100%}to{width:0}}
+.dot{animation:pulse 1.4s ease-in-out infinite!important}@keyframes pulse{50%{opacity:.45}}
+.draw{stroke-dasharray:1;animation:dr 1.4s ease both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ring{animation:ring 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ring{to{transform:scale(2.6);opacity:0}}
+aside{width:min(320px,100%);display:flex;flex-direction:column;gap:14px}aside h2{margin:0;font:600 36px/1.15 Fraunces,Georgia,serif}aside h2 em{color:var(--ac);display:block;font-weight:500}
+aside .n{background:#111a30cc;border:1px solid var(--ln);border-radius:18px;padding:16px}aside .n b{color:var(--ac);display:block;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.l{display:flex;align-items:center;gap:10px;min-width:0}.tile{width:38px;height:38px;border-radius:12px;background:#d9b36c22;color:var(--ac);display:grid;place-items:center;flex:none}
+h1{display:flex;align-items:center;gap:10px}h1 .ic{width:24px;height:24px;color:var(--ac)}
+.ava{width:50px;height:50px;border-radius:50%;border:2px solid var(--ac);flex:none;display:block}
+.who{align-items:center;padding-block:5px;padding-inline:6px 16px}.who .ava{width:32px;height:32px;border-width:1.5px}
+button .ic{margin-inline-end:6px}.opt .ic{margin:0}
+.stars{display:flex;gap:2px;direction:ltr}.stars button{background:none;border:0;padding:3px;color:var(--mu);border-radius:8px}.stars button .ic{width:28px;height:28px;margin:0}.stars button.on{color:var(--ac)}.stars button.on .ic{fill:var(--ac)}
+.rate{background:var(--soft);border:1px solid var(--ln);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.lang{align-self:flex-start;border-radius:99px;padding:9px 18px}
+[dir=rtl]{font-family:Cairo,system-ui,sans-serif}[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] button,[dir=rtl] .av{font-family:Cairo,system-ui,sans-serif}[dir=rtl] .opt{text-align:right}[dir=rtl] .box b{text-align:left}
+[dir=rtl] .i-arrow{transform:scaleX(-1)}.phone{height:clamp(560px,calc(100svh - 70px),760px)}
+.who{padding-inline-end:8px}.who .l{flex:1}.who button{padding:5px 10px;font-size:12px;border-radius:99px;margin:0}
+.tip,.bot{position:absolute;z-index:3}
+.tip{top:66px;inset-inline:12px;background:#f7f1e3;color:#17120a;border-radius:6px 18px 18px 18px;padding:12px 14px;display:flex;gap:10px;box-shadow:0 14px 34px #000a;animation:pop .4s cubic-bezier(.2,1.3,.4,1) both;cursor:pointer}
+.tip .tile{width:34px;height:34px;background:#17120a;color:var(--ac);border-radius:50%}.tip b{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#7a5a18}.tip p{font-size:13.5px;line-height:1.55}.tip>div:last-child{flex:1;min-width:0}
+.typing{display:flex;gap:5px;padding:8px 0}.typing i{width:7px;height:7px;border-radius:50%;background:#7a5a18;animation:hop .9s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes hop{50%{transform:translateY(-5px);opacity:.4}}@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+.bot{top:66px;inset-inline-end:12px;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:#f7f1e3;color:#17120a;border:0;box-shadow:0 8px 20px #0009}.bot .ic{width:22px;height:22px;margin:0}
+[hidden]{display:none!important}</style>
+<main id="main">
+<div class="phone">
+ <div class="who"><div class="l" id="who"></div><span id="step" dir="ltr"></span><button id="lang"></button></div>
+ <div class="map" id="map"></div>
+ <div class="tip" id="tip" role="status" hidden></div>
+ <button class="bot" id="bot" hidden></button>
+ <div class="sheet" id="sheet" aria-live="polite"></div>
+</div>
+<aside>
+ <h2 id="ttl"></h2>
+ <p class="mu" id="sub"></p>
+ <button id="reset"></button>
+</aside>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},ride='share',cur='home',lang=location.hash==='#ar'?'ar':'en',timer,stars={};
+function t(e,a){return lang==='ar'?a:e}
+var P={chat:'M4 5h16v11H9l-5 4z|M8 9h8|M8 12h5',pin:'M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11z|M12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',car:'M5 17h14v-5l-2-5H7l-2 5z|M5 12h14|M7 17v2|M17 17v2',users:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7z|M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6|M16 4.500a3.500 3.500 0 010 6.500|M18 14.500c2.200.8 3.500 2.700 3.500 5.500',clock:'M12 21a9 9 0 100-18 9 9 0 000 18z|M12 7v5l3 2',shield:'M12 3l8 3v6c0 4.500-3.400 7.800-8 9-4.600-1.200-8-4.500-8-9V6z|M9 12l2 2 4-4',share:'M12 15V4|M8 8l4-4 4 4|M5 12v8h14v-8',alert:'M12 3l10 17H2z|M12 10v4|M12 17v.5',wallet:'M3 7h16v12H3z|M3 7l12-4v4|M16 13h3',check:'M4 12l5 5L20 6',x:'M6 6l12 12|M18 6L6 18',star:'M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9z',arrow:'M5 12h14|M13 6l6 6-6 6',flag:'M5 21V4|M5 5h13l-3 4 3 4H5'};
+function ic(n){return '<svg class="ic i-'+n+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n].split('|').map(function(d){return '<path d="'+d+'"/>'}).join('')+'</svg>'}
+/* drawn placeholder portraits */
+function ava(k){var c={y:['#2f4a86','#c98e66','#2a1c14','#d9b36c'],m:['#7a3b55','#e0a87e','#3b1f1a','#f3eee3'],h:['#1f5c58','#b57b52','#8c8c8c','#dfe6ee']}[k];
+ var back=k==='m'?'<path d="M17 30c0-22 30-22 30 0l3 20H14z" fill="'+c[2]+'"/>':'';
+ var hair=k==='m'?'<path d="M21 27c2-13 20-13 22 0-7-1-12-4-14-7-1 4-4 6-8 7z" fill="'+c[2]+'"/>':'<path d="M20 27c-2-17 26-17 24 0-2-6-4-7-6-8-5 3-12 3-16 1-1 2-2 4-2 7z" fill="'+c[2]+'"/>';
+ var extra=k==='h'?'<path d="M26 37q6-3 12 0-3 4-6 2-3 2-6-2z" fill="'+c[2]+'"/>':k==='y'?'<path d="M22 31c1 15 19 15 20 0-1 7-4 8-6 7q-4-3-8 0c-2 1-5 0-6-7z" fill="'+c[2]+'" opacity=".55"/>':'';
+ return '<svg class="ava" viewBox="0 0 64 64" role="img" aria-label="'+name(k)+'"><clipPath id="c'+k+'"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#c'+k+')"><rect width="64" height="64" fill="'+c[0]+'"/>'+back+'<path d="M10 66c2-30 42-30 44 0z" fill="'+c[3]+'"/><rect x="27" y="35" width="10" height="11" rx="4" fill="'+c[1]+'"/><ellipse cx="32" cy="29" rx="11.500" ry="13" fill="'+c[1]+'"/>'+hair+'<circle cx="27.500" cy="29" r="1.500" fill="#1a1210"/><circle cx="36.500" cy="29" r="1.500" fill="#1a1210"/><path d="M28 35q4 3 8 0" stroke="#5a2a20" stroke-width="1.500" fill="none" stroke-linecap="round"/>'+extra+'</g></svg>'}
+function name(k){return {y:t('Youssef','يوسف'),m:t('Mariam','مريم'),h:t('Hany','هاني')}[k]}
+function E(n){return n+t(' EGP',' جنيه')}
+function map(mode){
+ var path='M60 290C80 240 100 240 120 230C150 170 210 170 225 130S260 70 300 45',b='';
+ for(var y=-144;y<520;y+=62)for(var x=-252;x<620;x+=74)b+='<rect x="'+x+'" y="'+y+'" width="62" height="50" rx="8"/>';
+ var car='<g><circle r="15" fill="#f3eee3"/><path d="M-8 3v-3l3-5h10l3 5v3z" fill="#0a1020"/><circle cx="-4" cy="4" r="2" fill="#0a1020"/><circle cx="4" cy="4" r="2" fill="#0a1020"/>'+(mode==='trip'?'<animateMotion dur="9s" fill="freeze" path="M120 230C150 170 210 170 225 130S260 70 300 45"/></g>':'</g>');
+ if(mode!=='trip')car='<g transform="translate('+(mode==='home'?'84 252':mode==='end'?'300 45':'120 230')+')">'+car+'</g>';
+ var lb=function(x,y,tx){return '<text x="'+x+'" y="'+y+'" text-anchor="middle">'+tx+'</text>'};
+ return '<svg viewBox="0 0 360 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route from Ain Shams through Ramses to Smart Village"><g fill="#121c36" transform="rotate(-9 180 160)">'+b+'</g>'+
+ '<path d="'+path+'" fill="none" stroke="#d9b36c" stroke-opacity=".22" stroke-width="15" stroke-linecap="round"/><path class="draw" pathLength="1" d="'+path+'" fill="none" stroke="#d9b36c" stroke-width="5" stroke-linecap="round"/><circle class="ring" cx="120" cy="230" r="9" fill="#d9b36c" opacity=".5"/>'+
+ '<g font-size="12" font-weight="800" fill="#f3eee3" stroke="#0c1428" stroke-width="4" paint-order="stroke"><circle cx="60" cy="290" r="6"/>'+lb(105,306,t('Ain Shams','عين شمس'))+'<circle cx="120" cy="230" r="8" fill="#d9b36c"/>'+lb(165,242,t('Ramses','رمسيس'))+'<rect x="293" y="38" width="14" height="14" rx="3"/>'+lb(262,28,t('Smart Village','القرية الذكية'))+'</g>'+car+'</svg>'}
+function btn(go,icon,label,p){return '<button'+(p?' class="p"':'')+' data-go="'+go+'">'+ic(icon)+label+'</button>'}
+function h(i,x){return '<h1>'+ic(i)+'<span>'+x+'</span></h1>'}
+function person(k,title,sub){return '<div class="l">'+ava(k)+'<div><b>'+title+'</b><p class="mu">'+sub+'</p></div></div>'}
+function line(i,a,b){return '<div class="row"><span class="l">'+ic(i)+a+'</span><b>'+b+'</b></div>'}
+function opt(attr,icon,title,sub,price,on){return '<button class="opt" '+attr+(on===undefined?'':' aria-pressed="'+on+'"')+'><span class="l"><span class="tile">'+ic(icon)+'</span><span>'+title+'<small>'+sub+'</small></span></span><span>'+price+'</span></button>'}
+function rate(by,who,role){var key=by+who,v=stars[key]||0,o='';for(var n=1;n<6;n++)o+='<button class="'+(n<=v?'on':'')+'" data-star="'+key+'" data-n="'+n+'" aria-pressed="'+(n===v)+'" aria-label="'+n+' / 5 '+name(who)+'">'+ic('star')+'</button>';
+ return '<div class="rate">'+person(who,name(who),role)+'<div class="stars">'+o+'</div></div>'}
+var S={
+home:['y',1,'home',function(){return t('The joiner starts the normal way. Sharing adds no extra step before choosing a destination.','الراكب بيبدأ بالطريقة العادية. المشاركة مبتزودش أي خطوة قبل ما يختار هو رايح فين.')},function(){return h('pin',t('Where to?','رايح فين؟'))+opt('data-go="choose"','flag',t('Smart Village','القرية الذكية'),t('From Ramses · your usual commute','من رمسيس · مشوارك المعتاد'),ic('arrow'))+'<p class="mu">'+ic('clock')+' '+t('Pickup point is 2 min walk.','نقطة الركوب على بعد دقيقتين مشي.')+'</p>'}],
+choose:['y',2,'home',function(){return t('The saving sits next to the solo price, so the trade is clear before asking to join.','التوفير جنب سعر الرحلة لوحدك، فالفرق باين قبل ما تطلب تنضم.')},function(){return h('car',t('Choose your ride','اختار رحلتك'))+opt('data-ride="share"','users','Share',t('A car is already on your way · 4 min','عربية جاية في طريقك · 4 دقايق'),E(175),ride==='share')+opt('data-ride="solo"','car',t('Solo','لوحدك'),t('Your own car · 6 min','عربية ليك لوحدك · 6 دقايق'),E(250),ride==='solo')+(ride==='share'?btn('wait','users',t('Ask to join','اطلب تنضم'),1):btn('solo','car',t('Book solo ride','احجز لوحدك'),1))}],
+wait:['y',3,'home',function(){return t('Fear of being refused is the joiner’s main risk. The screen promises no charge and shows the fallback.','أكبر قلق للراكب إنه يترفض. الشاشة بتطمنه إن مفيش خصم وبتوريه البديل.')},function(){return '<div class="dot">'+h('clock',t('Asking Mariam…','بنسأل مريم…'))+'</div>'+person('m',name('m'),'★ 4.8 · '+t('already in the car','راكبة دلوقتي'))+'<p class="mu">'+t('You pay nothing unless the rider and driver both say yes.','مش هتدفع حاجة غير لما الراكبة والسواق يوافقوا.')+'</p>'+btn('hostReq','arrow',t('Switch to Mariam’s phone','شوف موبايل مريم'),1)+btn('choose','x',t('Cancel request','إلغاء الطلب'))}],
+hostReq:['m',4,'trip0',function(){return t('The host must approve. A profile preview and a detour cap answer the fear of a stranger and arriving late.','لازم مريم توافق. البروفايل والحد الأقصى للتأخير بيردوا على خوفها من الغريب ومن إنها تتأخر.')},function(){return h('users',t('Share your ride?','تشاركي رحلتك؟'))+person('y',name('y'),'★ 4.9 · '+t('132 trips','132 رحلة')+' · '+t('ID verified','هوية موثقة'))+'<div class="box">'+line('wallet',t('You pay','هتدفعي'),'<s>400</s> '+E(312.5))+line('clock',t('Extra time','وقت زيادة'),t('+3 min, max 5','+3 دقايق، بحد أقصى 5'))+line('pin',t('Pickup','الركوب'),t('Ramses','رمسيس'))+'</div><div class="bar"><i></i></div><p class="mu">'+t('No answer in 15 seconds means no.','لو مردتيش في 15 ثانية يبقى رفض.')+'</p><div class="two">'+btn('declined','x',t('Decline','رفض'))+btn('drvReq','check',t('Accept','موافقة'),1)+'</div>'}],
+drvReq:['h',5,'trip0',function(){return t('The driver gets a reason to accept: extra money for a stop already on the route.','السواق ليه مصلحة يوافق: فلوس زيادة على وقفة في طريقه أصلاً.')},function(){return h('pin',t('Extra pickup','راكب زيادة'))+person('y',name('y'),'★ 4.9 · '+t('Mariam accepted','مريم وافقت'))+'<div class="box">'+line('wallet',t('Extra earnings','مكسب زيادة'),'+'+E(52.5))+line('clock',t('Extra time','وقت زيادة'),t('+3 min','+3 دقايق'))+'</div><div class="two">'+btn('declined','x',t('Skip','تخطي'))+btn('trip','check',t('Accept','اقبل'),1)+'</div>'}],
+declined:['y',0,'home',function(){return t('A refusal is never a dead end. The joiner keeps a ride and is not told who declined.','الرفض مش نهاية الطريق. الراكب لسه عنده رحلة ومبيعرفش مين اللي رفض.')},function(){return h('x',t('This car can’t share now','العربية دي مش متاحة للمشاركة'))+'<p class="mu">'+t('You haven’t been charged.','مفيش أي خصم.')+'</p>'+btn('solo','car',t('Book solo for 250 EGP','احجز لوحدك بـ 250 جنيه'),1)+btn('home','arrow',t('Try again','جرب تاني'))}],
+solo:['y',0,'home',function(){return t('The prototype focuses on sharing, so the solo path ends here.','البروتوتايب مركز على المشاركة، فمسار الرحلة لوحدك بيقف هنا.')},function(){return h('car',t('Solo ride booked','تم حجز رحلتك'))+person('h',name('h'),'★ 4.9 · '+t('6 min away','على بعد 6 دقايق'))+btn('home','arrow',t('Back to start','ارجع للأول'),1)}],
+trip:['y',6,'trip',function(){return t('Safety scored highest on RICE, so live sharing and SOS stay one tap away for the whole trip.','الأمان أخد أعلى RICE، فمشاركة الرحلة والـ SOS على بعد دوسة طول الطريق.')},function(){return h('shield',t('On the way together','في الطريق سوا'))+person('h',name('h')+' · '+t('white sedan','سيدان بيضا'),'★ 4.9 · <bdi>ق ج ع 4821</bdi>')+person('m',name('m'),'★ 4.8 · '+t('riding with you','راكبة معاك'))+'<div class="two"><button data-msg="share">'+ic('share')+t('Share trip','شارك الرحلة')+'</button><button style="color:var(--warn)" data-msg="sos">'+ic('alert')+'SOS</button></div><p class="mu" id="msg"></p>'+btn('done','flag',t('Arrive','وصلنا'),1)}],
+done:['y',7,'end',function(){return t('Each rider rates the driver and the other rider, which builds the trust sharing depends on.','كل راكب بيقيم السواق والراكب التاني، وده اللي بيبني الثقة اللي المشاركة قايمة عليها.')},function(){return h('check',t('You saved 75 EGP','وفرت 75 جنيه'))+'<div class="box">'+line('wallet',t('You pay','دفعت'),E(175))+'</div>'+rate('y','h',t('Driver','السواق'))+rate('y','m',t('Co-rider','الراكبة معاك'))+btn('hostDone','arrow',t('Submit · Mariam’s turn','ابعت · دور مريم'),1)}],
+hostDone:['m',8,'end',function(){return t('The host sees her saving at the moment she rates, which gives her a reason to accept next time.','مريم بتشوف التوفير وهي بتقيم، فيبقى عندها سبب توافق المرة الجاية.')},function(){return h('check',t('You saved 87.5 EGP','وفرتي 87.5 جنيه'))+'<div class="box">'+line('wallet',t('You pay','دفعتي'),E(312.5))+'</div>'+rate('m','h',t('Driver','السواق'))+rate('m','y',t('Co-rider','الراكب معاكي'))+btn('summary','arrow',t('Submit rating','ابعت التقييم'),1)}],
+summary:['h',8,'end',function(){return t('Everyone sees what they gained. The north star is completed shared trips per week.','كل طرف شايف مكسبه. الـ North Star هي الرحلات المشتركة اللي كملت في الأسبوع.')},function(){var r=function(k){return stars[k]?'★ '+stars[k]:'—'};return h('star',t('Everyone wins','الكل كسبان'))+'<div class="box">'+line('wallet',t('Youssef pays','يوسف دفع'),E(175))+line('wallet',t('Mariam pays','مريم دفعت'),E(312.5))+line('car',t('Hany earns extra','هاني كسب زيادة'),'+'+E(52.5))+line('users',t('Platform keeps','المنصة'),E(35))+'</div><div class="box">'+line('star',t('Youssef rated Hany · Mariam','تقييم يوسف: هاني · مريم'),'<bdi>'+r('yh')+' · '+r('ym')+'</bdi>')+line('star',t('Mariam rated Hany · Youssef','تقييم مريم: هاني · يوسف'),'<bdi>'+r('mh')+' · '+r('my')+'</bdi>')+'</div>'+btn('home','arrow',t('Ride again','رحلة جديدة'),1)}]};
+var tt;
+function tip(msg){var el=$('tip');clearTimeout(tt);el.hidden=false;$('bot').hidden=true;el.style.animation='none';el.offsetWidth;el.style.animation='';
+ var head='<div class="tile">'+ic('chat')+'</div><div><b><span>'+t('Share guide · why this screen','مساعد Share · ليه الشاشة دي')+'</span><span aria-label="close">✕</span></b>';
+ el.innerHTML=head+'<div class="typing"><i></i><i></i><i></i></div></div>';
+ tt=setTimeout(function(){el.innerHTML=head+'<p>'+msg+'</p></div>'},700)}
+function hideTip(){clearTimeout(tt);$('tip').hidden=true;$('bot').hidden=false}
+function show(k){var s=S[k],same=k===cur,sc=$('sheet').scrollTop;cur=k;
+ $('main').dir=lang==='ar'?'rtl':'ltr';$('main').lang=lang;
+ var role={y:t('Joining rider','راكب عايز ينضم'),m:t('First rider','الراكبة الأولى'),h:t('Driver','السواق')}[s[0]];
+ $('who').innerHTML=ava(s[0])+'<span style="color:var(--fg)">'+name(s[0])+' · '+role+'</span>';
+ $('step').textContent=s[1]?s[1]+' / 8':'';
+ if(!same)$('map').innerHTML=map(s[2]==='trip0'?'wait':s[2]);
+ var pg='';if(s[1]){for(var j=1;j<9;j++)pg+='<i class="'+(j<=s[1]?'on':'')+'"></i>';pg='<div class="pg" aria-hidden="true">'+pg+'</div>'}
+ $('sheet').innerHTML=pg+s[4]();$('sheet').scrollTop=same?sc:0;
+ if(same)[].forEach.call($('sheet').children,function(e){e.style.animation='none'});
+ $('lang').textContent=t('عربي','English');$('ttl').innerHTML='Mishwar Share<em>'+t('ride together, pay less','اركبوا سوا، وادفعوا أقل')+'</em>';
+ $('sub').textContent=t('A concept prototype by George Eid. Names, places and prices are examples.','بروتوتايب لفكرة من چورچ عيد. الأسماء والأماكن والأسعار للتوضيح.');
+ $('bot').innerHTML=ic('chat');$('bot').setAttribute('aria-label',t('Explain this screen','اشرح الشاشة'));if(!same)tip(s[3]());$('reset').textContent=t('Start over','من الأول');
+ clearTimeout(timer);if(k==='hostReq')timer=setTimeout(function(){show('declined')},15000)}
+document.addEventListener('click',function(e){if(e.target.closest('#tip')){hideTip();return}
+ var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(b.id==='bot'){tip(S[cur][3]());return}
+ if(b.closest('#sheet'))hideTip();
+ if(b.id==='lang'){lang=lang==='en'?'ar':'en';var k=cur;cur=null;show(k)}
+ else if(b.id==='reset'){ride='share';stars={};show('home')}
+ else if(d.star){stars[d.star]=+d.n;show(cur)}
+ else if(d.go){if(d.go==='home')stars={};show(d.go)}
+ else if(d.ride){ride=d.ride;show('choose')}
+ else if(d.msg){$('msg').textContent=d.msg==='sos'?t('Demo: nothing was sent.','تجربة: مفيش حاجة اتبعتت.'):t('Demo: trip link ready.','تجربة: لينك الرحلة جاهز.')}});
+cur=null;show('home');
+</script>
+</body></html>
